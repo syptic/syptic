@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smothered Mate · Locked</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div id="flash" class="flash" aria-hidden="true"></div>
+
+  <!-- The lock screen: a live chess puzzle is the background and the gate -->
+  <div id="stage" class="stage">
+    <div class="board-wrap" id="boardWrap">
+      <div class="board" id="board" role="grid" aria-label="Chess board"></div>
+    </div>
+
+    <section class="gate" id="gate" aria-labelledby="gateTitle">
+      <p class="kicker">🔒 LOCKED · WHITE TO MOVE</p>
+      <h1 class="glitch" id="gateTitle" data-text="SMOTHERED MATE">SMOTHERED MATE</h1>
+      <p class="prompt">Black's king is boxed in by its own pieces. Deliver checkmate and the gate opens.</p>
+      <p id="msg" class="msg" aria-live="polite">Click a white piece, then click where it goes.</p>
+      <div class="row">
+        <button type="button" id="hintBtn">Hint (0/3)</button>
+        <button type="button" id="resetBtn" class="ghost">Reset</button>
+      </div>
+      <p class="tries">Wrong attempts: <span id="tries">0</span></p>
+    </section>
+  </div>
+
+  <!-- Revealed once the puzzle is solved. Replace with the real page content. -->
+  <main id="content" class="content" hidden>
+    <p class="kicker reveal" style="--d:.1s">ACCESS GRANTED</p>
+    <h1 class="glitch big reveal" style="--d:.25s" data-text="CHECKMATE.">CHECKMATE.</h1>
+    <p class="lede reveal" style="--d:.45s">You found the only move. Welcome in.</p>
+    <div class="cards">
+      <article class="card reveal" style="--d:.6s"><h2>Projects</h2><p>Replace this with your real content.</p></article>
+      <article class="card reveal" style="--d:.75s"><h2>Writing</h2><p>Placeholder card.</p></article>
+      <article class="card reveal" style="--d:.9s"><h2>Contact</h2><p>Placeholder card.</p></article>
+    </div>
+    <button type="button" id="relockBtn" class="ghost reveal" style="--d:1.05s">Lock it again</button>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
